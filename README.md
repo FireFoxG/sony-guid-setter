@@ -4,8 +4,19 @@ Small utility (fork of [falk0069/sony-pm-alt](https://github.com/falk0069/sony-p
 
 ### Quick start
 
+For arm64 Mac:
 ```bash
 sudo ./sony-guid-setter -a
+```
+
+For Intel Mac:
+```bash
+sudo ./sony-guid-setter-x64 -a
+```
+
+For Windows:
+```bash
+./sony-guid-setter.exe -a
 ```
 
 ### Manual device selection
