@@ -1,57 +1,49 @@
-## sony-guid-setter
+# Sony GUID Setter
 
-Small utility (fork of [falk0069/sony-pm-alt](https://github.com/falk0069/sony-pm-alt)) to set the GUID for Sony cameras. This version adds auto-detection of USB devices whose product string starts with "Sony".
+Set the registered computer destination on compatible Sony cameras so you can use
+**Send to Computer**, for example with [RawShare](https://rawshare.app).
 
-### Quick start
+## Download
 
-For arm64 Mac:
-```bash
-sudo ./sony-guid-setter -a
-```
+**[Download the ZIP](https://github.com/FireFoxG/sony-guid-setter/archive/refs/heads/master.zip)**
+and extract it before running. Or download individual files:
 
-For Intel Mac:
-```bash
-sudo ./sony-guid-setter-x64 -a
-```
+- **macOS 11+ — Intel and Apple Silicon:** [launcher](https://raw.githubusercontent.com/FireFoxG/sony-guid-setter/master/Set%20Camera%20GUID.command) + [universal executable](https://raw.githubusercontent.com/FireFoxG/sony-guid-setter/master/sony-guid-setter). Keep both in the same folder. **libusb is included; no Homebrew or Python needed.**
+- **Windows:** [sony-guid-setter.exe](https://raw.githubusercontent.com/FireFoxG/sony-guid-setter/master/sony-guid-setter.exe).
 
-For Windows:
-```bash
-./sony-guid-setter.exe -a
-```
+## macOS
 
-### Manual device selection
+1. Connect the camera with a USB data cable and select **Mass Storage** USB mode.
+2. Double-click **Set Camera GUID.command**. If blocked, see [Apple’s instructions](https://support.apple.com/en-us/102445).
+3. Enter your Mac login password if prompted, then type **yes** to confirm the write.
+4. After the camera confirms the write, disconnect USB and start **Send to Computer**.
 
-Use `lsusb` to locate your camera, for example:
-
-```text
-Bus 002 Device 001: ID 054c:0c02 Sony Corporation ILCE-7M3
-```
-
-Then run:
+For Terminal users:
 
 ```bash
-sudo ./sony-guid-setter -g 054c:0c02
+sudo ./sony-guid-setter          # Set GUID, with confirmation
+sudo ./sony-guid-setter --check  # Check USB access without writing the GUID
 ```
 
-### Step-by-step
-1. Connect your camera and wait until it shows as Mass Storage.
-2. Run `sudo ./sony-guid-setter -a`.
-3. When you see `Closing device...`, disconnect the camera.
-4. On the camera, use "Send to Computer"; you should see `linux` displayed.
+If individual downloads lose executable permissions, run
+`chmod +x "Set Camera GUID.command" sony-guid-setter` in their folder.
+The macOS build is not notarized.
 
-### Build
+## Windows
 
-Prebuilt binary for macOS is included. To build yourself (requires `libusb-1.0`):
+Open PowerShell in the downloaded file's folder and run:
 
-```bash
-gcc sony-guid-setter.c -lusb-1.0 -o sony-guid-setter
+```powershell
+.\sony-guid-setter.exe -g -a
 ```
 
-### Reference
+Check the output for errors before disconnecting. A compatible USB driver may be
+required; see [libusb's Windows guide](https://github.com/libusb/libusb/wiki/Windows#driver-installation).
 
-See the original repository for deeper details: [falk0069/sony-pm-alt](https://github.com/falk0069/sony-pm-alt)
+## Source
 
-### Huge courtesy of
-- Pete Batard <pete@akeo.ie>
-- Alan Stern
-- Clemens Fruhwirth <clemens@endorphin.org>
+macOS source, offline build instructions, tests, and libusb notices are in
+[macos/](macos/). The original Windows implementation is `sony-guid-setter.c`.
+
+Based on [falk0069/sony-pm-alt](https://github.com/falk0069/sony-pm-alt).
+Thanks to Pete Batard, Alan Stern, and Clemens Fruhwirth.

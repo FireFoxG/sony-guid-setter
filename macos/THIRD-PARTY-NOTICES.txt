@@ -1,0 +1,18 @@
+RawShare GUID Setter statically links libusb 1.0.29.
+
+libusb project: https://libusb.info/
+Source release: https://github.com/libusb/libusb/releases/tag/v1.0.29
+License: GNU Lesser General Public License, version 2.1 or later.
+License text: vendor/COPYING.libusb
+Corresponding source: vendor/libusb-1.0.29.tar.bz2
+Source archive SHA-256:
+5977fc950f8d1395ccea9bd48c06b3f808fd3c2c961b44b0c2e6e29fc3a70a85
+
+The libusb source is included without modifications. Its original copyright
+notices and license are retained in the source archive. The tool's source and
+build script are included so it can be rebuilt/relinked with a modified library.
+
+The Sony GUID command and RawShare payload follow the website and Android
+implementations. Historical protocol documentation and implementation:
+https://github.com/falk0069/sony-pm-alt
+https://github.com/FireFoxG/sony-guid-setter
