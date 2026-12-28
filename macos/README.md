@@ -14,14 +14,29 @@ bash build.sh
 cp -p dist/rawshare-guid-setter ../sony-guid-setter
 ```
 
-The build is offline and verifies the checksum of `vendor/libusb-1.0.29.tar.bz2`.
+The default build is offline and verifies the checksum of `vendor/libusb-1.0.29.tar.bz2`.
 It builds the library and executable separately for each architecture, runs the
 protocol tests on each architecture this Mac can execute, merges the results with
-`lipo`, and applies an ad hoc signature. Testing x86_64 on Apple Silicon requires
-Rosetta. The build output retains its original `rawshare-guid-setter` name; the
+`lipo`, and applies an ad hoc signature by default. Testing x86_64 on Apple
+Silicon requires Rosetta. The build output retains its original `rawshare-guid-setter` name; the
 copy above gives it the repository's public executable name.
 
 `RAWSHARE_BUILD_DIR` and `RAWSHARE_DIST_DIR` may override build/output directories.
+
+For a Developer ID–signed release, use an installed Developer ID Application
+identity with its private key:
+
+```bash
+RAWSHARE_SIGNING_IDENTITY="Developer ID Application: Your Name (TEAMID)" bash build.sh
+cp -p dist/rawshare-guid-setter ../sony-guid-setter
+```
+
+This enables hardened runtime and requests a secure timestamp, so signing requires
+network access. Certificate/private-key material stays in the macOS keychain.
+The signing identifier is `io.rawshare.sony-guid-setter`.
+Signing does not submit the executable for Apple notarization. The separate
+`.command` launcher remains unsigned; Git does not preserve the extended
+attributes used to sign a standalone shell script.
 
 ## Behavior
 
@@ -39,7 +54,8 @@ Native access may require `sudo` to temporarily release macOS's USB driver.
 
 Protocol tests and command-line smoke checks passed on arm64 and x86_64 via
 Rosetta. Camera activation has not yet been verified on physical hardware.
-The executable is ad hoc signed, not Developer ID signed or notarized.
+The distributed executable is Developer ID–signed with hardened runtime and a
+secure timestamp. It is not yet notarized.
 
 ## Library source and notices
 

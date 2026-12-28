@@ -58,7 +58,13 @@ done
 
 binary="$dist_dir/rawshare-guid-setter"
 xcrun lipo -create "$build_dir/arm64/rawshare-guid-setter" "$build_dir/x86_64/rawshare-guid-setter" -output "$binary"
-/usr/bin/codesign --force --sign - "$binary"
+signing_identity="${RAWSHARE_SIGNING_IDENTITY:--}"
+if [[ "$signing_identity" == - ]]; then
+  /usr/bin/codesign --force --sign - --identifier io.rawshare.sony-guid-setter "$binary"
+else
+  /usr/bin/codesign --force --sign "$signing_identity" --timestamp --options runtime \
+    --identifier io.rawshare.sony-guid-setter "$binary"
+fi
 /usr/bin/codesign --verify --strict "$binary"
 xcrun lipo "$binary" -verify_arch arm64 x86_64
 file "$binary"

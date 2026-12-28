@@ -27,7 +27,7 @@ sudo ./sony-guid-setter --check  # Check USB access without writing the GUID
 
 If individual downloads lose executable permissions, run
 `chmod +x "Set Camera GUID.command" sony-guid-setter` in their folder.
-The macOS build is not notarized.
+The macOS executable is Developer ID–signed but not yet notarized.
 
 ## Windows
 
